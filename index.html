@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hitesh Jethwani, Software QA Engineer with 2 years of experience in manual, API and mobile testing, using LLM-powered AI agents and automation.">
+<meta property="og:title" content="Hitesh Jethwani · Software QA Engineer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hitesh-jethwani02.github.io/">
+<meta property="og:image" content="https://hitesh-jethwani02.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Hitesh Jethwani, Software QA Engineer portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hitesh-jethwani02.github.io/og-image.png">
+<meta property="og:description" content="Manual, API and mobile testing with AI agents and automation. 2,500 test executions, 96% pass rate, 550+ UI and 180+ API test cases.">
+<title>Hitesh Jethwani · Software QA Engineer Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for a software QA engineer. It shows a hero illustration of a magnifying glass finding a bug in a web app and a phone, key testing figures, pass-rate bars, what he tests, how he uses LLMs, AI agents and automation in testing, with a replayed AI agent console log, work experience, tools and contact links. Clean white and ink design with a warm yellow accent, also known as a QA resume website or tester profile page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5563,#a9b3bf);
+--line:light-dark(#e3e6ea,#2a3138);--card:light-dark(#f5f6f8,#171d23);--y:#ffd84a;--yink:#101418;
+--ok:light-dark(#0f8a5f,#3ccf91);--bad:light-dark(#d9452b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:14px}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;white-space:nowrap}
+nav b i{font-style:normal;background:var(--y);color:var(--yink);padding:0 6px;border-radius:4px;margin-right:6px}
+.scroll{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;padding:8px 0}
+.scroll a:hover,.scroll a:focus-visible{color:var(--ink)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero{position:relative;overflow:hidden}
+.hero h1{font-size:clamp(48px,8vw,96px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%)}
+.is-dark .hero h1 em{background:none;color:var(--y);text-decoration:underline 6px var(--y);text-underline-offset:10px}
+.namewrap{position:relative;display:inline-block}
+.sticker{position:absolute;right:-96px;top:-34px;width:112px;height:112px;animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bugs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.bug{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:auto;cursor:crosshair;border:0;padding:0;background:none}
+.bug svg{width:100%;height:100%;display:block}
+.bug .lg2{animation:wig .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.bug.dead{pointer-events:none}
+.bug.dead svg{animation:squash .5s ease forwards}
+@keyframes squash{to{transform:scale(1.6);opacity:0}}
+.score{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:999px}
+.score b{color:var(--y);font-size:17px}
+.score{white-space:nowrap;max-width:100%}
+@media(max-width:560px){.score{font-size:14px}#hint{display:none}}
+.tick{background:var(--y);color:var(--yink);overflow:hidden;transform:rotate(-1.5deg);margin:-14px -10px 0;padding:14px 0;border-block:3px solid var(--ink);position:relative;z-index:3}
+.tick.two{background:var(--ink);color:var(--bg);transform:rotate(1.2deg);margin-top:-8px;border-color:var(--y)}
+.trk{display:flex;width:max-content;gap:0;animation:mq 32s linear infinite;font-weight:800;font-size:clamp(20px,2.6vw,30px);white-space:nowrap}
+.tick.two .trk{animation-direction:reverse;animation-duration:38s}
+.trk span{padding:0 18px}.trk i{font-style:normal;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+.theme{order:3;flex:none;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .3s,background .3s}
+.theme:hover{transform:rotate(25deg);background:var(--y);color:#101418}
+.theme svg{width:22px;height:22px;grid-area:1/1;transition:transform .45s,opacity .3s}
+.theme .sun{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.theme .sun circle{fill:currentColor}
+.theme .moon{fill:currentColor;opacity:0;transform:rotate(-90deg) scale(.4)}
+.is-dark .theme .sun{opacity:0;transform:rotate(90deg) scale(.4)}
+.is-dark .theme .moon{opacity:1;transform:none}
+html{transition:background-color .3s}
+body,nav,.card,.ucc,.st{transition:background-color .35s,color .35s,border-color .35s}
+.burger{order:4;display:none;margin-left:auto;width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--y);cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#101418;transition:transform .25s,opacity .2s}
+nav.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:860px){
+nav b{display:block!important}
+.burger{display:flex;margin-left:10px}
+.theme{margin-left:auto}
+nav .wrap{flex-wrap:wrap}
+nav .scroll{order:5;display:none;flex-basis:100%;flex-direction:column;gap:0;overflow:visible;margin:4px 0 0}
+nav.open .scroll{display:flex;animation:drop .25s ease}
+nav .scroll a{padding:13px 4px;font-size:18px;font-weight:700;border-top:1px solid var(--line)}
+nav .scroll a::after{content:"→";float:right;color:var(--soft)}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.ticks{overflow:hidden;padding:12px 0 6px;margin-top:-12px}
+html{overflow-x:clip}
+@media(max-width:860px){.sticker{right:-20px;top:-70px;width:84px;height:84px}}
+@media(max-width:560px){.sticker{right:0;top:-62px;width:72px;height:72px}}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:14px 0 16px}
+.role span{background:var(--y);color:var(--yink);padding:2px 8px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.meta{color:var(--soft);font-size:15px}
+.fade{animation:up .7s ease both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.art{width:100%;height:auto;display:block}
+.art .win{fill:var(--card);stroke:var(--line)}
+.art .bar{fill:var(--line)}
+.art .row{fill:var(--bg);stroke:var(--line)}
+.art .txt{fill:var(--soft);opacity:.55}
+.art .chk{fill:var(--ok)}
+.art .x{fill:var(--bad)}
+.art .ink{fill:var(--ink)}
+.art .yel{fill:var(--y)}
+.art .lens{fill:var(--bg);opacity:.35}
+.art .rim{fill:none;stroke:var(--ink);stroke-width:9}
+.art .hand{stroke:var(--ink);stroke-width:14;stroke-linecap:round}
+.mag{animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,100%{transform:translate(0,0)}35%{transform:translate(-120px,40px)}65%{transform:translate(-40px,-20px)}}
+.leg{animation:wig .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes wig{to{transform:rotate(14deg)}}
+.pop{opacity:0;animation:pop .4s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.pop{transform-box:fill-box;transform-origin:center}
+
+.stats{background:var(--y);color:var(--yink)}
+.stats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 32px}
+.num{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.lab{font-weight:600;margin-top:6px;max-width:22ch}
+.runs{margin-top:36px;display:grid;gap:12px;max-width:900px}
+.run{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-weight:600}
+.track{height:14px;background:rgba(16,20,24,.14);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--yink);border-radius:99px;transform-origin:left;animation:grow 1.2s ease both .3s}
+@keyframes grow{from{transform:scaleX(0)}}
+.run b{text-align:right}
+.note{font-size:14px;margin-top:14px;opacity:.8}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink)}
+.card svg{width:34px;height:34px;margin-bottom:10px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card svg .y{fill:var(--y);stroke:none}
+.card p{color:var(--soft);margin:6px 0 0;font-size:15px}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px;counter-reset:s}
+.step{position:relative;border-top:4px solid var(--ink);padding-top:14px}
+.step.me{border-color:var(--y)}
+.step h3{font-size:17px}
+.step p{color:var(--soft);font-size:15px;margin-top:6px}
+.dot{position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.step.me .dot{background:var(--y);box-shadow:0 0 0 0 rgba(255,216,74,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(255,216,74,0)}100%{box-shadow:0 0 0 0 rgba(255,216,74,0)}}
+
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.sk .card{padding:14px 14px 18px}
+.demo{display:block;width:100%;height:auto;aspect-ratio:2/1;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.card .demo{stroke:none;fill:none;width:100%;height:auto;stroke-width:0}
+.demo .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.demo .t{fill:var(--ink);font:700 12px Manrope,sans-serif}
+.demo .big{font-size:26px}.demo .big2{font-size:15px}
+.demo .tw{fill:#fff;font:800 11px Manrope,sans-serif}
+.demo .tk{fill:#101418;font:800 12px Manrope,sans-serif}
+.demo .dash{stroke:var(--soft);stroke-width:2;stroke-dasharray:4 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.demo .ib{fill:var(--ink)}.demo .ib+text{fill:var(--bg)}
+.demo .okb,.demo .okc{fill:var(--ok)}
+.demo .yb{fill:var(--y)}.demo .ink{fill:var(--ink)}
+.demo .redf{fill:#d9452b}.demo .lg{stroke:#101418;stroke-width:3;stroke-linecap:round}
+.demo .txt2{fill:var(--soft);opacity:.55}
+.demo .row{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.demo .axis{stroke:var(--ink);stroke-width:2}
+.demo .shk{stroke:var(--ink);animation:shk 4s ease-in-out infinite}
+@keyframes shk{0%,20%{transform:translateY(-12px)}35%,85%{transform:none}100%{transform:translateY(-12px)}}
+.demo .bar2{fill:var(--line)}
+.demo .timer{fill:var(--bad);transform-box:fill-box;transform-origin:left;animation:tmr 4s linear infinite}
+@keyframes tmr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.req{animation:req 3s ease-in-out infinite}
+@keyframes req{0%{transform:translateX(0);opacity:0}8%{opacity:1}42%{transform:translateX(50px);opacity:1}50%,100%{transform:translateX(50px);opacity:0}}
+.res{animation:res 3s ease-in-out infinite;opacity:0}
+@keyframes res{0%,50%{transform:translateX(50px);opacity:0}58%{opacity:1}92%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+.zoom{transform-box:fill-box;transform-origin:left top;animation:zoom 3s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.35)}}
+.sig{fill:var(--line)}
+.s1,.s2{fill:var(--ok)}
+.s3{animation:sg 2.4s steps(1) infinite}.s4{animation:sg 2.4s steps(1) infinite .6s}
+@keyframes sg{0%,49%{fill:var(--ok)}50%,100%{fill:var(--line)}}
+.pk{animation:pk 2.4s ease-in-out infinite}
+@keyframes pk{0%{transform:translateX(0);opacity:0}10%{opacity:1}70%{transform:translateX(56px);opacity:1}80%,100%{transform:translateX(56px);opacity:0}}
+.match{transform-box:fill-box;transform-origin:center;animation:mt 2.4s ease infinite}
+@keyframes mt{0%,70%{transform:scale(0)}80%{transform:scale(1.2)}88%,100%{transform:scale(1)}}
+.crawl{animation:crawl 4s ease-in-out infinite}
+@keyframes crawl{0%{transform:translateX(10px)}60%,100%{transform:translateX(178px)}}
+.lensf{fill:var(--card);opacity:.5}.rimf{fill:none;stroke:var(--ink);stroke-width:6}
+.handf{stroke:var(--ink);stroke-width:9;stroke-linecap:round}
+.caught{opacity:0;animation:cg 4s ease infinite}
+@keyframes cg{0%,60%{opacity:0;transform:translateY(6px)}68%,92%{opacity:1;transform:none}100%{opacity:0}}
+.nd{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.ndc{fill:var(--ink)}.ndh{fill:var(--y)}
+.ln{stroke:var(--line);stroke-width:2}
+.pl{fill:var(--y);animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{transform:translate(var(--dx),var(--dy));opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.mk{transform-box:fill-box;transform-origin:center;animation:mk 4s ease infinite}
+@keyframes mk{0%{transform:scale(0)}12%,85%{transform:scale(1)}100%{transform:scale(0)}}
+.lp{transform-box:fill-box;transform-origin:center;animation:lp 4s ease infinite;opacity:0}
+@keyframes lp{0%{opacity:0;transform:scale(.3)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pz 1.6s ease-in-out infinite}
+@keyframes pz{50%{transform:scale(1.1)}}
+.cur{animation:cur 4.5s ease-in-out infinite}
+@keyframes cur{0%,8%{transform:translate(62px,52px)}30%,38%{transform:translate(160px,52px)}60%,68%{transform:translate(62px,88px)}88%,100%{transform:translate(198px,88px)}}
+.rip{fill:var(--y);opacity:0;transform-box:fill-box;transform-origin:center;animation:rip 1.35s ease-out .9s infinite}
+@keyframes rip{0%,40%{opacity:0;transform:scale(.2)}50%{opacity:.8}100%{opacity:0;transform:scale(1.6)}}
+.agentrow{transform-box:fill-box;transform-origin:center;animation:mt 4.5s ease infinite}
+.flowdot{animation:fd 3.2s linear infinite}
+@keyframes fd{0%{transform:translateX(0)}90%,100%{transform:translateX(180px)}}
+.code{font:600 10.5px Consolas,"Courier New",monospace}
+.sk4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){.sk4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.sk4{grid-template-columns:minmax(0,1fr)}}
+.lifedot{animation:lf 4s linear infinite}@keyframes lf{0%{transform:translateX(0)}90%,100%{transform:translateX(180px)}}
+.tl .rl{color:var(--ink)}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.edu li{position:relative;padding-left:22px}
+.edu li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px var(--ink)}
+.edu b{display:block;font-weight:700}
+.edu span{display:block;color:var(--soft);font-size:15px}
+.uc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:22px}
+.ucc{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);display:grid;gap:10px;transition:transform .2s,border-color .2s}
+.ucc:hover{transform:translateY(-4px);border-color:var(--ink)}
+.ucc h3{font-size:18px}
+.ucc dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.ucc dt{font-weight:700}.ucc dd{margin:0;color:var(--soft)}
+.ucc .res dd{color:var(--ink);font-weight:600}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+.tag.y{background:var(--y);color:var(--yink)}
+.alt-bg{background:var(--card)}
+#prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--y);transform-origin:left;transform:scaleX(0);z-index:9}
+.rot{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:0 0 14px;min-height:1.4em}
+.rot b{border-bottom:4px solid var(--y)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--ink);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-band{background:#101418;color:#eef1f4}
+.term-band h2{color:#fff}.term-band .lead{color:#a9b3bf}
+.term{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid #2a3138;background:#0b0e11;box-shadow:0 24px 60px -30px rgba(255,216,74,.35)}
+.tbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#171d23;color:#a9b3bf;font-size:13px;font-weight:600}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#ff7a5c}.tbar i:nth-child(2){background:#ffd84a}.tbar i:nth-child(3){background:#3ccf91}
+.tbar span{margin-left:8px}
+#term{margin:0;padding:18px;min-height:320px;font:14px/1.75 Consolas,"Courier New",monospace;color:#eef1f4;white-space:pre-wrap;overflow-wrap:anywhere}
+#term .a{color:#ffffff;font-weight:700}#term .h{font-weight:700}#term .h{color:#ffd84a}#term .ok{color:#3ccf91}#term .bad{color:#ff7a5c}
+.card,.ucc{background-image:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--y) 26%,transparent),transparent 65%)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl li.now::before{background:var(--y)}
+.when{color:var(--soft);font-size:14px;font-weight:600}
+.tl p{color:var(--soft);font-size:15px;margin-top:4px}
+.help{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.help li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.help svg{width:24px;height:24px;margin-top:2px}
+.sub{margin-top:30px}
+.sub h3{margin-bottom:12px}
+
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer p{opacity:.8}
+footer .btn{background:var(--y);color:var(--yink);border-color:var(--y)}
+footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
+#msg{min-height:1.5em;font-weight:600;margin-top:8px}
+.small{font-size:13px;opacity:.7;margin-top:28px}
+
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}nav b{display:none}.scroll{margin-left:0}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.run{grid-template-columns:minmax(0,1fr) 4em}.run .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav><div class="wrap">
+<b><i>QA</i>Hitesh Jethwani</b>
+<button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<div class="scroll" id="menu">
+<a href="#agent">AI agent</a><a href="#impact">Impact</a><a href="#testing">Skills</a><a href="#ai">AI and automation</a><a href="#cases">Use cases</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<header class="band hero"><div class="bugs" id="bugs" aria-hidden="true"></div><div class="wrap">
+<div>
+<div class="namewrap"><h1 class="fade">Hitesh <em>Jethwani</em></h1>
+<svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><text style="font:800 12.5px Manrope,sans-serif;fill:#101418"><textPath href="#cp">Bug hunter ✦ QA engineer ✦ AI powered ✦</textPath></text><g transform="translate(60 62)"><ellipse rx="11" ry="14" fill="#d9452b"/><circle cy="-15" r="7" fill="#101418"/><line x1="0" y1="-10" x2="0" y2="14" stroke="#101418" stroke-width="2"/></g></svg></div>
+<p class="role fade d1">Software QA Engineer <span>2 years</span></p>
+<p class="rot fade d1" aria-label="I test web apps, Android apps, APIs, live device data and edge cases, with AI agents">I test <b id="rot">web apps</b><span class="caret"></span></p>
+<p class="lead fade d2">I test where software is most likely to break, so releases go out with confidence. At VPUSH Technologies I own the software quality of a Battery Management System platform on web and Android, with hands-on testing sped up by LLM-powered AI agents and automation.</p>
+<div class="btns fade d3">
+<a class="btn" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">LinkedIn profile</a>
+<a class="btn alt" href="#contact">Get in touch</a>
+</div>
+<ul class="chips fade d4" aria-label="Open to roles">
+<li>QA Engineer II</li><li>Software QA Engineer</li><li>QA Automation Engineer</li>
+</ul>
+<p class="meta fade d4" style="margin-top:12px">Based in Hyderabad · Preferred locations: Indore, Pune, Hyderabad, Ahmedabad, Bengaluru · Open to hybrid, remote and on-site</p>
+<div class="score fade d4" id="score" hidden>Bugs you caught: <b id="caught">0</b> <span id="hint">· click the crawling bugs</span></div>
+</div>
+
+<svg class="art fade d2" viewBox="0 0 560 440" role="img" aria-label="A magnifying glass finds a bug in a web app full of passing test checks, next to a phone">
+<rect class="win" x="20" y="40" width="390" height="300" rx="14"/>
+<rect class="bar" x="20" y="40" width="390" height="34" rx="14"/>
+<rect class="bar" x="20" y="60" width="390" height="14"/>
+<circle class="x" cx="44" cy="57" r="6"/><circle class="yel" cx="64" cy="57" r="6"/><circle class="chk" cx="84" cy="57" r="6"/>
+<g id="rows"></g>
+<rect class="win" x="400" y="150" width="140" height="250" rx="22"/>
+<rect class="row" x="412" y="176" width="116" height="198" rx="8"/>
+<rect class="bar" x="448" y="160" width="44" height="6" rx="3"/>
+<g id="prow"></g>
+<g class="mag">
+<g transform="translate(300 230)">
+<circle class="lens" r="62"/>
+<g transform="translate(-4 4)">
+<g class="leg"><line x1="-14" y1="-6" x2="-30" y2="-18" stroke="#101418" stroke-width="4" stroke-linecap="round"/><line x1="-14" y1="4" x2="-32" y2="4" stroke="#101418" stroke-width="4" stroke-linecap="round"/><line x1="-14" y1="12" x2="-28" y2="26" stroke="#101418" stroke-width="4" stroke-linecap="round"/></g>
+<g class="leg" style="animation-delay:.17s"><line x1="14" y1="-6" x2="30" y2="-18" stroke="#101418" stroke-width="4" stroke-linecap="round"/><line x1="14" y1="4" x2="32" y2="4" stroke="#101418" stroke-width="4" stroke-linecap="round"/><line x1="14" y1="12" x2="28" y2="26" stroke="#101418" stroke-width="4" stroke-linecap="round"/></g>
+<ellipse cx="0" cy="6" rx="17" ry="22" fill="#d9452b"/>
+<line x1="0" y1="-14" x2="0" y2="27" stroke="#101418" stroke-width="2.5"/>
+<circle cx="-7" cy="2" r="3.5" fill="#101418"/><circle cx="7" cy="12" r="3.5" fill="#101418"/>
+<circle cx="0" cy="-20" r="10" fill="#101418"/>
+<path d="M-4 -28 Q-10 -40 -16 -40 M4 -28 Q10 -40 16 -40" stroke="#101418" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<circle class="rim" r="62"/>
+<line class="hand" x1="46" y1="46" x2="104" y2="104"/>
+</g>
+</g>
+<g transform="translate(36 372)">
+<rect class="yel" width="210" height="44" rx="10"/>
+<text x="16" y="28" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#101418">243 / 244 passed</text>
+</g>
+</svg>
+</div></header>
+
+<div class="ticks"><div class="tick" aria-hidden="true"><div class="trk" id="t1"></div></div>
+<div class="tick two" aria-hidden="true"><div class="trk" id="t2"></div></div></div>
+
+<section class="band term-band" id="agent"><div class="wrap">
+<h2>Watch my AI testing agent at work</h2>
+<p class="lead">A replay of a typical regression day. The agent does the heavy lifting, and nothing reaches the team without my approval.</p>
+<div class="term"><div class="tbar"><i></i><i></i><i></i><span>qa-agent · regression run</span></div><pre id="term" aria-label="Agent log: drafts 24 test cases, runs 244 regression cases, 243 pass, 1 bug drafted and approved, daily report sent"></pre></div>
+</div></section>
+
+<section class="band stats" id="impact"><div class="wrap">
+<h2>Impact in numbers</h2>
+<div class="grid">
+<div><div class="num" data-n="2500" data-f="1">2,500</div><div class="lab">test executions in 6 weeks</div></div>
+<div><div class="num" data-n="96" data-s="%">96%</div><div class="lab">overall pass rate across those runs</div></div>
+<div><div class="num" data-n="550" data-s="+">550+</div><div class="lab">UI test cases for web and Android</div></div>
+<div><div class="num" data-n="180" data-s="+">180+</div><div class="lab">API test cases in Postman</div></div>
+<div><div class="num" data-n="157">157</div><div class="lab">test cases in one release suite for web and mobile</div></div>
+</div>
+<div class="runs" id="runs"></div>
+<p class="note">Pass rates from recent release runs, Nov–Dec 2026.</p>
+</div></section>
+
+<section class="band" id="testing"><div class="wrap">
+<h2>Skills in action</h2>
+<p class="lead">Functional, regression, smoke, sanity, exploratory, API, UI, integration and end-to-end testing, from requirements to release.</p>
+<div class="sk">
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="Test rows getting checked one by one">
+<g id="reg"></g></svg>
+<h3>Manual and regression testing</h3><p>Smoke, sanity, regression and same-day retesting before every release. 2,500 executions in 6 weeks.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A request travels to the API and a 200 OK response comes back">
+<rect class="box" x="10" y="36" width="62" height="48" rx="8"/><text class="t" x="41" y="64" text-anchor="middle">Client</text>
+<rect class="box" x="168" y="36" width="62" height="48" rx="8"/><text class="t" x="199" y="64" text-anchor="middle">API</text>
+<line x1="74" y1="60" x2="166" y2="60" class="dash"/>
+<g class="req"><rect x="76" y="40" width="40" height="18" rx="5" class="ib"/><text x="96" y="53" class="tw" text-anchor="middle">POST</text></g>
+<g class="res"><rect x="76" y="62" width="40" height="18" rx="5" class="okb"/><text x="96" y="75" class="tw" text-anchor="middle">200</text></g>
+</svg>
+<h3>API testing</h3><p>Postman, REST and JSON: status codes, payloads, wrong inputs and limits. 180+ API test cases.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A lock closes while a JWT token timer runs down">
+<path class="shk" d="M96 56V40a24 24 0 0 1 48 0v16" fill="none" stroke-width="8" stroke-linecap="round"/>
+<rect class="yb" x="84" y="54" width="72" height="54" rx="10"/>
+<circle class="ink" cx="120" cy="76" r="7"/><rect class="ink" x="117" y="78" width="6" height="16" rx="3"/>
+<rect class="box" x="168" y="20" width="58" height="22" rx="6"/><text class="t" x="197" y="35" text-anchor="middle">JWT</text>
+<rect class="bar2" x="168" y="48" width="58" height="6" rx="3"/><rect class="timer" x="168" y="48" width="58" height="6" rx="3"/>
+<g class="who"><rect class="box" x="12" y="30" width="52" height="20" rx="6"/><text class="t" x="38" y="44" text-anchor="middle">Admin</text>
+<rect class="box" x="12" y="56" width="52" height="20" rx="6"/><text class="t" x="38" y="70" text-anchor="middle">User</text></g>
+</svg>
+<h3>Security and access</h3><p>Keycloak sign-in, JWT tokens, sessions, logout and role-based access for every user type.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A phone screen scales its text while signal bars change">
+<rect class="box" x="84" y="6" width="72" height="108" rx="12"/>
+<g class="zoom"><rect class="ink" x="94" y="24" width="40" height="6" rx="3"/><rect class="txt2" x="94" y="38" width="50" height="5" rx="2.5"/><rect class="txt2" x="94" y="50" width="44" height="5" rx="2.5"/><rect class="txt2" x="94" y="62" width="48" height="5" rx="2.5"/></g>
+<rect class="yb" x="94" y="84" width="52" height="16" rx="5"/>
+<g transform="translate(180 80)"><rect class="sig s1" x="0" y="-8" width="7" height="8" rx="1"/><rect class="sig s2" x="10" y="-16" width="7" height="16" rx="1"/><rect class="sig s3" x="20" y="-24" width="7" height="24" rx="1"/><rect class="sig s4" x="30" y="-32" width="7" height="32" rx="1"/><text class="t" x="0" y="18">3G / 4G</text></g>
+<g transform="translate(22 50)"><text class="t big" x="0" y="0">Aa</text><text class="t" x="0" y="22">200%</text></g>
+</svg>
+<h3>Mobile testing</h3><p>Real Android phones and emulators: large fonts, accessibility, offline use and slow networks.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A device value travels to the app and matches">
+<rect class="box" x="10" y="30" width="78" height="60" rx="8"/><text class="t" x="49" y="52" text-anchor="middle">Device</text><text class="t big2" x="49" y="74" text-anchor="middle">52.4 V</text>
+<rect class="box" x="152" y="30" width="78" height="60" rx="8"/><text class="t" x="191" y="52" text-anchor="middle">App</text><text class="t big2" x="191" y="74" text-anchor="middle">52.4 V</text>
+<line x1="90" y1="60" x2="150" y2="60" class="dash"/>
+<circle class="pk yb" cx="92" cy="60" r="5"/>
+<g class="match"><circle class="okc" cx="191" cy="104" r="10"/><path d="M186 104l3.5 3.5 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<h3>Data accuracy</h3><p>Values coming from IoT devices checked against what the app shows, with real-time alerts and notifications.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A bug crawls across the screen and gets caught under a magnifying glass">
+<g class="crawl"><g transform="translate(0 64)">
+<g class="leg"><line x1="-8" y1="-4" x2="-16" y2="-12" class="lg"/><line x1="-8" y1="4" x2="-16" y2="10" class="lg"/></g>
+<g class="leg" style="animation-delay:.17s"><line x1="8" y1="-4" x2="16" y2="-12" class="lg"/><line x1="8" y1="4" x2="16" y2="10" class="lg"/></g>
+<ellipse cx="0" cy="0" rx="10" ry="12" class="redf"/><circle cx="0" cy="-12" r="6" class="ink"/></g></g>
+<g class="catch"><circle cx="178" cy="62" r="30" class="lensf"/><circle cx="178" cy="62" r="30" class="rimf"/><line x1="200" y1="84" x2="226" y2="110" class="handf"/></g>
+<g class="caught"><rect x="132" y="8" width="92" height="22" rx="6" class="yb"/><text x="178" y="23" class="tk" text-anchor="middle">Bug caught</text></g>
+</svg>
+<h3>Exploratory and edge cases</h3><p>Negative paths, access boundaries and frontend/backend mismatches found with Chrome DevTools.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="An AI node sends work to test, web, mobile and API nodes and a human check">
+<g id="ai-net"></g></svg>
+<h3>AI-assisted testing</h3><p>An AI agent designs and runs test cases from requirements and API docs. I review every result.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="Boundary values marked on a number line">
+<line x1="14" y1="62" x2="226" y2="62" class="axis"/>
+<rect x="70" y="52" width="100" height="20" rx="4" class="yb"/>
+<text class="t" x="120" y="44" text-anchor="middle">valid range</text>
+<g id="bva"></g></svg>
+<h3>Test design</h3><p>Boundary values, equivalence classes and decision tables, traced to requirements and specs.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A bug moves through New, Fixed, Retest and Verified">
+<rect x="10" y="88" width="44" height="22" rx="6" fill="#0052cc"/><text x="32" y="103" text-anchor="middle" style="fill:#fff;font:800 11px Manrope,sans-serif">Jira</text>
+<line x1="30" y1="50" x2="210" y2="50" class="axis"/>
+<g id="life"></g>
+<circle class="yb lifedot" cx="30" cy="50" r="7"/>
+<g class="lp" style="animation-delay:3.6s"><rect x="96" y="88" width="116" height="22" rx="6" class="okb"/><text x="154" y="103" class="tw" text-anchor="middle" style="fill:#fff">Fix verified</text></g>
+</svg>
+<h3>Bug reporting and retesting</h3><p>Bug reports in Jira, ClickUp and team bug sheets, with steps, expected vs actual and evidence, then retests until every fix is verified.</p></div>
+
+</div>
+</div></section>
+
+<section class="band alt-bg" id="ai"><div class="wrap">
+<h2>AI agents, LLMs and automation</h2>
+<p class="lead">LLM-powered AI agents and automation do the heavy lifting: designing, running and recording tests. I own the judgement: every bug report and every outgoing message gets my approval.</p>
+<div class="flow" id="flow"></div>
+<div class="sk sk4" style="margin-top:36px">
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A spec document goes through an LLM and comes out as test cases">
+<rect class="box" x="12" y="24" width="50" height="66" rx="6"/><rect class="txt2" x="20" y="36" width="34" height="5" rx="2.5"/><rect class="txt2" x="20" y="48" width="28" height="5" rx="2.5"/><rect class="txt2" x="20" y="60" width="32" height="5" rx="2.5"/><text class="t" x="37" y="106" text-anchor="middle">Spec</text>
+<line x1="64" y1="57" x2="94" y2="57" class="dash"/>
+<circle class="ndc pulse" cx="118" cy="57" r="22"/><text x="118" y="62" text-anchor="middle" style="fill:var(--bg);font:800 13px Manrope,sans-serif">LLM</text>
+<line x1="142" y1="57" x2="160" y2="57" class="dash"/>
+<g id="gen"></g></svg>
+<h3>LLM-powered test design</h3><p>I prompt LLMs with requirements and API docs to draft test cases and edge cases, then review and refine every one.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="An AI agent moves a cursor and clicks through an app">
+<rect class="box" x="14" y="10" width="212" height="100" rx="8"/><rect class="bar2" x="14" y="10" width="212" height="16" rx="8"/>
+<rect class="yb" x="30" y="40" width="70" height="22" rx="6"/><text class="tk" x="65" y="55" text-anchor="middle">Sign in</text>
+<rect class="box" x="120" y="40" width="88" height="22" rx="6"/><text class="t" x="164" y="55" text-anchor="middle">Dashboard</text>
+<rect class="box" x="30" y="76" width="70" height="22" rx="6"/><text class="t" x="65" y="91" text-anchor="middle">Export</text>
+<g class="agentrow"><circle class="okc" cx="200" cy="87" r="9"/><path d="M196 87l3 3 5-5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="cur"><circle class="rip" cx="0" cy="0" r="10"/><path d="M0 0l0 18 5-5 4 8 4-2-4-8 7 0z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/></g>
+</svg>
+<h3>AI agents that run tests</h3><p>AI agents execute web and mobile regression on Stage and on real Android phones, and record results case by case.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="A request flows through a chain of APIs and each one turns green">
+<line x1="30" y1="56" x2="210" y2="56" class="axis"/>
+<circle class="yb flowdot" cx="30" cy="56" r="6"/>
+<g id="chain"></g></svg>
+<h3>API automation</h3><p>AI-created Postman workflows and Python checks that chain every API in one run and verify status codes, payloads and roles.</p></div>
+
+<div class="card"><svg class="demo" viewBox="0 0 240 120" role="img" aria-label="Lines of Playwright test code appear and the test run passes">
+<rect x="0" y="0" width="240" height="120" rx="10" fill="#101418"/>
+<g id="code"></g>
+<g class="lp" style="animation-delay:2s"><rect x="132" y="92" width="96" height="20" rx="6" fill="#3ccf91"/><text x="180" y="106" text-anchor="middle" style="fill:#101418;font:800 11px Manrope,sans-serif">4 passed</text></g>
+</svg>
+<h3>Python and Playwright automation</h3><p>AI agents create Python and Playwright test frameworks for repeatable checks, test data and reports. I run them and review the results.</p></div>
+
+</div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<h2>Automation with AI agents</h2>
+<p class="lead">I don't hand-code these. I direct AI agents that create the testing frameworks, scripts and workflows, while I decide what to test and review every result. Real use cases from my current projects:</p>
+<div class="uc" id="uc"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap two">
+<div>
+<h2>Experience</h2>
+<ul class="tl">
+<li class="now"><div class="when">Current</div><h3>Software QA Engineer · VPUSH Technologies, Hyderabad</h3><p><b class="rl">Role:</b> own QA end to end for two products: test planning, test case design, execution, bug tracking, release sign-off and daily QA reports to management, working closely with developers on fixes.</p><p>Battery Management System platform on web and Android: dashboards, Battery Overview, device management, alerts and notifications, accounts, authentication and role-based access. Release gate with same-day retesting of fixes.</p></li>
+<li><div class="when">Oct 2025 – 2026</div><h3>QA Trainee Engineer · AMWebtech, Indore</h3><p><b class="rl">Role:</b> designed and executed test scenarios, reported and tracked defects, and supported releases in Agile sprints alongside product owners, developers, business analysts and clients.</p><p>500+ test scenarios, 250+ defects reported and 15+ production releases across web, Android and iOS apps, tracked in Jira and ClickUp.</p></li>
+<li><div class="when">Apr 2025 – Jul 2025</div><h3>QA Intern · Techinovativ, Noida (remote)</h3><p><b class="rl">Role:</b> executed test cases, reported defects and retested fixes with developers, while learning the full testing lifecycle.</p><p>Manual testing of web and mobile apps: smoke, sanity, regression, retesting and exploratory, using Jira and Excel.</p></li>
+</ul>
+</div>
+<div>
+<h2>How I can help your team</h2>
+<ul class="help" id="help"></ul>
+<div class="sub"><h3>Domains tested</h3><ul class="chips"><li>Battery management (BMS)</li><li>CRM</li><li>Healthcare</li><li>E-commerce</li><li>Social networking</li></ul></div>
+<div class="sub"><h3>Tools</h3><ul class="chips" id="tools"></ul></div>
+<div class="sub"><h3>Education</h3>
+<ul class="edu">
+<li><b>BCA (Information Technology)</b><span>Dr. C.V. Raman University, Khandwa · 2021–2024 · 76.9%</span></li>
+</ul></div>
+<div class="sub"><h3>Certifications</h3>
+<ul class="edu">
+<li><b>Certified Software Tester</b></li>
+<li><b>Core Python Developer</b></li>
+<li><b>Cloud DevOps Engineer</b><span>AWS and Azure</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let’s talk about your next release</h2>
+<p>Open to QA Engineer II, Software QA Engineer and QA Automation Engineer roles in Indore, Pune, Hyderabad, Ahmedabad or Bengaluru, or remote.</p>
+<p style="font-weight:700;font-size:18px;opacity:1"><a href="mailto:hiteshjethwani2002@gmail.com" style="text-decoration:none">hiteshjethwani2002@gmail.com</a><br><a href="tel:+918770449979" style="text-decoration:none">+91 87704 49979</a></p>
+<div class="btns">
+<button class="btn" id="copy" type="button">Copy email</button>
+<a class="btn alt" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+</div>
+<div id="msg" role="status"></div>
+<p class="small">© 2026 Hitesh Jethwani</p>
+</div></footer>
+
+<script>
+{
+const ico={
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle class="y" cx="12" cy="16" r="2"/>',
+api:'<path d="M8 7 3 12l5 5M16 7l5 5-5 5"/><circle class="y" cx="12" cy="12" r="2.5"/>',
+data:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><circle class="y" cx="16" cy="9" r="2.5"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><circle class="y" cx="12" cy="18" r="1.6"/>',
+speed:'<path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle class="y" cx="12" cy="15" r="2"/>',
+edge:'<path d="M12 3 2 21h20z"/><path d="M12 10v5"/><circle class="y" cx="12" cy="18" r="1.4"/>',
+check:'<circle cx="12" cy="12" r="10" fill="var(--y)" stroke="none"/><path d="m7 12 3.5 3.5L17 9" stroke="#101418" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'};
+
+let rg='';
+['Login','Dashboard','Alerts','Export'].forEach((n,i)=>{const y=12+i*26;
+rg+=`<rect class="row" x="16" y="${y}" width="208" height="20" rx="5"/><text class="t" x="28" y="${y+14}">${n}</text><rect class="txt2" x="100" y="${y+7}" width="${60+i*12}" height="6" rx="3"/>`+
+`<g class="lp" style="animation-delay:${i*.5}s"><circle class="okc" cx="208" cy="${y+10}" r="7"/><path d="M204.5 ${y+10}l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;});
+document.getElementById('reg').innerHTML=rg;
+
+const c={x:120,y:60},outs=[['Web',38,24],['Mobile',38,96],['API',200,24],['Human',196,96]];
+let an=outs.map(o=>`<line class="ln" x1="${c.x}" y1="${c.y}" x2="${o[1]}" y2="${o[2]}"/>`).join('');
+an+=outs.map((o,i)=>`<circle class="pl" cx="${c.x}" cy="${c.y}" r="5" style="--dx:${o[1]-c.x}px;--dy:${o[2]-c.y}px;animation-delay:${i*.6}s"/>`).join('');
+an+=outs.map(o=>`<rect class="${o[0]==='Human'?'ndh':'nd'}" x="${o[1]-34}" y="${o[2]-12}" width="68" height="24" rx="12"/><text class="${o[0]==='Human'?'tk':'t'}" x="${o[1]}" y="${o[2]+4}" text-anchor="middle">${o[0]==='Human'?'My review':o[0]}</text>`).join('');
+an+=`<circle class="ndc" cx="${c.x}" cy="${c.y}" r="20"/><text x="${c.x}" y="${c.y+5}" text-anchor="middle" style="fill:var(--bg);font:800 14px Manrope,sans-serif">AI</text>`;
+document.getElementById('ai-net').innerHTML=an;
+
+const bv=[[60,'min−1',0],[70,'min',1],[170,'max',1],[180,'max+1',0]];
+document.getElementById('bva').innerHTML=bv.map((b,i)=>`<g class="mk" style="animation-delay:${i*.45}s"><circle cx="${b[0]}" cy="62" r="7" style="fill:${b[2]?'var(--ok)':'var(--bad)'}"/><text class="t" x="${b[0]}" y="${b[2]?40:94}" text-anchor="middle">${b[1]}</text></g>`).join('');
+
+const flow=[
+['Requirements and API docs','Specs, user stories and API docs are the starting point.',0],
+['AI designs and runs tests','An AI agent turns them into web, mobile and API test cases and executes them.',0],
+['I review every result','I check each finding, reproduce bugs and decide what is real.',1],
+['Bug sheet and daily report','The bug sheet stays current and reports go out, after my approval.',0]];
+document.getElementById('flow').innerHTML=flow.map(f=>`<div class="step${f[2]?' me':''}"><span class="dot"></span><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const help=['Turn requirements and API docs into ready-to-run test cases, so testing starts early','Run smoke, regression and retests before every release and give a clear go/no-go','Write bug reports developers can reproduce quickly, with steps and evidence','Speed up testing with AI, while keeping a human check on every result'];
+document.getElementById('help').innerHTML=help.map(h=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${ico.check}</svg><span>${h}</span></li>`).join('');
+
+let gn='';
+['TC-01 valid','TC-02 empty','TC-03 limit','TC-04 role'].forEach((s,i)=>{const y=22+i*22;
+gn+=`<g class="lp" style="animation-delay:${.3+i*.45}s"><rect class="row" x="164" y="${y}" width="66" height="17" rx="4"/><text class="t" x="168" y="${y+12}" style="font-size:9.5px">${s}</text></g>`;});
+document.getElementById('gen').innerHTML=gn;
+
+const ch=['Token','Login','Account','License'];
+document.getElementById('chain').innerHTML=ch.map((n,i)=>{const x=30+i*60;
+return `<circle class="nd" cx="${x}" cy="56" r="13"/><g class="lp" style="animation-delay:${i*.8}s"><circle class="okc" cx="${x}" cy="56" r="13"/><path d="M${x-5} 56l3.5 3.5 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text class="t" x="${x}" y="${i%2?96:30}" text-anchor="middle">${n}</text>`;}).join('');
+
+const code=[['#ff7a5c','def ','#eef1f4','test_login(page):'],['#a9b3bf','  page.','#ffd84a','goto(APP_URL)'],['#a9b3bf','  page.','#ffd84a','fill("#user", USER)'],['#a9b3bf','  page.','#ffd84a','click("Sign in")'],['#3ccf91','  expect','#eef1f4','(page).to_have_url(..)']];
+document.getElementById('code').innerHTML=code.map((l,i)=>`<g class="lp" style="animation-delay:${i*.35}s"><text class="code" x="12" y="${20+i*15}"><tspan fill="${l[0]}">${l[1]}</tspan><tspan fill="${l[2]}">${l[3]}</tspan></text></g>`).join('');
+
+const life=[['New','var(--bad)'],['Fixed','var(--y)'],['Retest','var(--soft)'],['Verified','var(--ok)']];
+document.getElementById('life').innerHTML=life.map((l,i)=>{const x=30+i*60;return `<circle class="nd" cx="${x}" cy="50" r="10"/><g class="lp" style="animation-delay:${i*1.2}s"><circle cx="${x}" cy="50" r="10" style="fill:${l[1]}"/></g><text class="t" x="${x}" y="${i%2?78:28}" text-anchor="middle">${l[0]}</text>`;}).join('');
+
+const uc=[
+['API workflow automation',['AI agent','Postman','API automation'],'Testing every eStats API by hand after each change was slow.','Created a Postman workflow that gets the Keycloak token and chains login, account switch, update account and license key APIs in one run.','188 API test cases across 3 APIs, run again after every API change.'],
+['Python API test suite',['AI agent','Python','API automation'],'The battery-registration API needed checks beyond what the UI allows.','Created a Python test framework that signs in with a PKCE token and runs valid, invalid and boundary requests, including invoice uploads.','240 checks, 231 passed; the failures were logged as bugs.'],
+['Slow-network testing',['AI agent','Python','Chrome DevTools'],'A registration timeout only happened on slow mobile data.','Created a Python script that drives headless Chrome over the DevTools Protocol with 3G and Slow 4G throttling.','Reproduced the bug on demand and verified the fix.'],
+['Android test automation',['AI agent','adb','Mobile automation'],'Mobile regression on real phones took a long time, and evidence was hard to capture.','Drove a real Android phone through adb and uiautomator: tapping through the app, reading the screen and saving screenshots as evidence.','Regression runs of 250+ cases on a real Android phone, with evidence for each bug.'],
+['Test result reporting',['AI agent','Python','Excel'],'Updating shared test sheets by hand while teammates also edited them caused conflicts.','Created Python scripts that write results into the shared workbook, rebuild pivots and keep teammates’ edits.','Results for 240+ web and 300+ mobile cases written back without overwriting anyone.'],
+['Playwright + pytest',['AI agent','Playwright','pytest'],'Next step: move repeated regression checks into code.','Creating a login and dashboard framework with the Page Object Model, fixtures and saved sign-in state, while I learn to read and extend it.','In progress: learning project.']];
+document.getElementById('uc').innerHTML=uc.map(u=>`<article class="ucc"><h3>${u[0]}</h3><div>${u[1].map((t,i)=>`<span class="tag${i?'':' y'}">${t}</span>`).join('')}</div><dl><dt>Problem</dt><dd>${u[2]}</dd><dt>AI agent</dt><dd>${u[3]}</dd></dl><dl class="res"><dt>Result</dt><dd>${u[4]}</dd></dl></article>`).join('');
+
+const tools=['LLMs and AI agents','Postman','Chrome DevTools','Jira','ClickUp','SQL','Python','Playwright','pytest','adb','Android emulator','Git','SonarQube','Excel'];
+document.getElementById('tools').innerHTML=tools.map(t=>`<li>${t}</li>`).join('');
+
+const runs=[['eStats release regression',100],['VDYUT OS web regression',99.6],['VDYUT OS Android',98.6],['All runs, 6 weeks',95.9]];
+document.getElementById('runs').innerHTML=runs.map(r=>`<div class="run"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${r[1]}%"></div></div><b>${r[1]}%</b></div>`).join('');
+
+const NS='http://www.w3.org/2000/svg';
+const rowsG=document.getElementById('rows'),prow=document.getElementById('prow');
+let html='';
+for(let i=0;i<7;i++){const y=92+i*34,bad=i===4;
+html+=`<rect class="row" x="38" y="${y}" width="354" height="26" rx="6"/><rect class="txt" x="50" y="${y+9}" width="${150+((i*53)%110)}" height="8" rx="4"/>`+
+(bad?`<g class="pop" style="animation-delay:${.4+i*.25}s"><circle class="x" cx="370" cy="${y+13}" r="9"/><path d="M366 ${y+9}l8 8M374 ${y+9}l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`
+:`<g class="pop" style="animation-delay:${.4+i*.25}s"><circle class="chk" cx="370" cy="${y+13}" r="9"/><path d="M365.5 ${y+13}l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`);}
+rowsG.innerHTML=html;
+let ph='';
+for(let i=0;i<5;i++){const y=190+i*36;ph+=`<rect class="txt" x="424" y="${y}" width="66" height="8" rx="4"/><g class="pop" style="animation-delay:${1+i*.25}s"><circle class="chk" cx="512" cy="${y+4}" r="7"/></g>`;}
+prow.innerHTML=ph;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const root=document.documentElement,themeBtn=document.getElementById('theme');
+const sysDark=matchMedia('(prefers-color-scheme: dark)');
+let saved=null;try{saved=localStorage.getItem('hj-theme');}catch(e){}
+const applyTheme=t=>{root.dataset.theme=t;root.classList.toggle('is-dark',t==='dark');themeBtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');};
+applyTheme(saved||(sysDark.matches?'dark':'light'));
+themeBtn.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('hj-theme',t);}catch(e){}});
+sysDark.addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('hj-theme');}catch(_){}if(!s)applyTheme(e.matches?'dark':'light');});
+
+const navEl=document.querySelector('nav'),burger=document.getElementById('burger');
+const setMenu=o=>{navEl.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');};
+burger.addEventListener('click',()=>setMenu(!navEl.classList.contains('open')));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();setMenu(false);t.scrollIntoView({behavior:reduce?'auto':'smooth'});}));
+
+const A=['Manual testing','API testing','Postman','Regression','AI agents','LLMs','Mobile testing','Edge cases','Jira','Release sign-off'];
+const B=['Python','Playwright','pytest','Keycloak and JWT','Chrome DevTools','adb','SQL','Test design','Bug hunting','Automation'];
+const tk=a=>{const one=a.map(x=>`<span>${x}</span><i>✦</i>`).join('');return one+one;};
+document.getElementById('t1').innerHTML=tk(A);document.getElementById('t2').innerHTML=tk(B);
+
+const bugBox=document.getElementById('bugs');
+if(!reduce&&bugBox){
+document.getElementById('score').hidden=false;
+const caughtEl=document.getElementById('caught'),hint=document.getElementById('hint');let caught=0;
+const bugSVG='<svg viewBox="-20 -20 40 40"><g class="lg2"><path d="M-7-4L-16-11M-8 3H-17M-7 9L-15 16M7-4L16-11M8 3H17M7 9L15 16" stroke="#101418" stroke-width="2.6" stroke-linecap="round"/></g><ellipse rx="8" ry="11" cy="2" fill="#d9452b"/><line x1="0" y1="-8" x2="0" y2="13" stroke="#101418" stroke-width="1.6"/><circle cx="-3.5" cy="0" r="1.8" fill="#101418"/><circle cx="3.5" cy="6" r="1.8" fill="#101418"/><circle cy="-11" r="5" fill="#101418"/></svg>';
+const bugs=[];
+const spawn=()=>{const b=document.createElement('button');b.className='bug';b.type='button';b.setAttribute('aria-label','Catch bug');b.innerHTML=bugSVG;
+const W=bugBox.clientWidth,H=bugBox.clientHeight;
+const o={el:b,x:Math.random()*(W-40),y:Math.random()*(H-40),a:Math.random()*Math.PI*2,v:.6+Math.random()*.7,alive:true};
+b.addEventListener('click',()=>{if(!o.alive)return;o.alive=false;b.classList.add('dead');caught++;caughtEl.textContent=caught;hint.textContent=caught>=5?'· real bug hunter!':'· nice catch';
+setTimeout(()=>{b.remove();bugs.splice(bugs.indexOf(o),1);spawn();},600);});
+bugBox.appendChild(b);bugs.push(o);};
+for(let i=0;i<4;i++)spawn();
+const move=()=>{const W=bugBox.clientWidth,H=bugBox.clientHeight;
+for(const o of bugs){if(!o.alive)continue;o.a+=(Math.random()-.5)*.25;o.x+=Math.cos(o.a)*o.v;o.y+=Math.sin(o.a)*o.v;
+if(o.x<0||o.x>W-34){o.a=Math.PI-o.a;o.x=Math.max(0,Math.min(W-34,o.x));}
+if(o.y<0||o.y>H-34){o.a=-o.a;o.y=Math.max(0,Math.min(H-34,o.y));}
+o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.a+Math.PI/2}rad)`;}
+requestAnimationFrame(move);};
+requestAnimationFrame(move);}
+
+const prog=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`;};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('.card,.ucc').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+
+const words=['web apps','Android apps','APIs','live device data','edge cases','with AI agents'];
+const rot=document.getElementById('rot');
+if(!reduce){let wi=0,ci=words[0].length,del=true;
+const step=()=>{const w=words[wi];
+if(del){ci--;rot.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length;}setTimeout(step,45);}
+else{const n=words[wi];ci++;rot.textContent=n.slice(0,ci);if(ci===n.length){del=true;setTimeout(step,1600);}else setTimeout(step,70);}};
+setTimeout(step,1800);}
+
+const log=[['a','agent ›','Reading requirements and API docs…'],
+['ok','','✓ 24 new test cases drafted: positive, negative, boundary values'],
+['h','hitesh ›','Reviewed the cases, added 2 edge cases, approved'],
+['a','agent ›','Running web regression on Stage: 244 cases'],
+['ok','','✓ 243 passed'],
+['bad','','✗ 1 failed: search also matches a hidden username'],
+['a','agent ›','Bug draft ready: steps, expected vs actual, screenshot'],
+['h','hitesh ›','Reproduced it by hand → approved → logged in the bug sheet'],
+['a','agent ›','Daily QA report drafted with execution counts'],
+['h','hitesh ›','Checked and sent ✓ Release ready after 1 fix']];
+const term=document.getElementById('term');
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lineHTML=(l,txt)=>`<span class="${l[0]}">${esc(l[1]?l[1]+' ':'')}</span><span class="${l[0]==='ok'||l[0]==='bad'?l[0]:''}">${esc(txt)}</span>`;
+if(reduce){term.innerHTML=log.map(l=>lineHTML(l,l[2])).join('\n');}
+else{let li=0,done='';
+const typeLine=()=>{if(li>=log.length){setTimeout(()=>{li=0;done='';typeLine();},4000);return;}
+const l=log[li];let k=0;
+const t=()=>{k++;term.innerHTML=done+lineHTML(l,l[2].slice(0,k))+'<span class="caret" style="background:#eef1f4"></span>';
+if(k<l[2].length)setTimeout(t,l[0]==='a'||l[0]==='h'?28:14);else{done+=lineHTML(l,l[2])+'\n';li++;setTimeout(typeLine,l[0]==='h'?900:500);}};t();};
+typeLine();}
+if(!reduce){document.querySelectorAll('.num[data-n]').forEach(el=>{
+const n=+el.dataset.n,s=el.dataset.s||'',fmt=v=>el.dataset.f?v.toLocaleString('en-US'):String(v);
+const t0=performance.now(),d=1400;
+const tick=t=>{const p=Math.min(1,(t-t0)/d),e=1-(1-p)**3;el.textContent=fmt(Math.round(n*e))+s;if(p<1)requestAnimationFrame(tick);};
+requestAnimationFrame(tick);});}
+
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText('hiteshjethwani2002@gmail.com');msg.textContent='Email copied.';}
+catch(e){msg.textContent='Copy is blocked here. The address is shown above.';}});
+}
+</script>
+</body>
+</html>
