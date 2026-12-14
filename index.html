@@ -20,11 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5563,#a9b3bf);
---line:light-dark(#e3e6ea,#2a3138);--card:light-dark(#f5f6f8,#171d23);--y:#ffd84a;--yink:#101418;
---ok:light-dark(#0f8a5f,#3ccf91);--bad:light-dark(#d9452b,#ff7a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#101418;--soft:#4a5563;--line:#e3e6ea;--card:#f5f6f8;--ok:#0f8a5f;--bad:#d9452b;--y:#ffd84a;--yink:#101418}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101418;--ink:#eef1f4;--soft:#a9b3bf;--line:#2a3138;--card:#171d23;--ok:#3ccf91;--bad:#ff7a5c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#eef1f4;--soft:#a9b3bf;--line:#2a3138;--card:#171d23;--ok:#3ccf91;--bad:#ff7a5c}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#101418;--soft:#4a5563;--line:#e3e6ea;--card:#f5f6f8;--ok:#0f8a5f;--bad:#d9452b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -37,7 +36,7 @@ p{margin:0 0 12px;max-width:68ch}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{color:var(--soft);font-size:17px}
 
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
 nav b{font-weight:800;white-space:nowrap}
 nav b i{font-style:normal;background:var(--y);color:var(--yink);padding:0 6px;border-radius:4px;margin-right:6px}
@@ -50,9 +49,16 @@ nav b i{font-style:normal;background:var(--y);color:var(--yink);padding:0 6px;bo
 .hero h1{font-size:clamp(48px,8vw,96px);font-weight:800;letter-spacing:-.035em;line-height:.95}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%)}
 .is-dark .hero h1 em{background:none;color:var(--y);text-decoration:underline 6px var(--y);text-underline-offset:10px}
-.namewrap{position:relative;display:inline-block}
-.sticker{position:absolute;right:-96px;top:-34px;width:112px;height:112px;animation:spin 14s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
+.namewrap{display:flex;align-items:flex-start;gap:clamp(18px,3vw,36px)}
+.namewrap h1{flex:none}
+.avatar{position:relative;flex:none;width:clamp(84px,10vw,132px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--y),0 16px 34px -14px rgba(0,0,0,.45);animation:bob 4s ease-in-out infinite;transition:transform .3s}
+.avatar:hover{transform:scale(1.06) rotate(-3deg)}
+@keyframes bob{50%{translate:0 -6px}}
+@media(min-width:861px){.namewrap{width:max-content;gap:clamp(24px,3vw,44px);align-items:flex-start}.avatar{width:clamp(96px,8vw,124px);margin-top:.35em}}
+.artwrap{position:relative}
+@media(max-width:860px){.bugs,#score{display:none!important}}
+@media(min-width:861px) and (max-width:1120px){nav .wrap{gap:12px}nav .scroll{gap:12px;font-size:14px}}
+
 .bugs{position:absolute;inset:0;pointer-events:none;z-index:2}
 .bug{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:auto;cursor:crosshair;border:0;padding:0;background:none}
 .bug svg{width:100%;height:100%;display:block}
@@ -98,8 +104,8 @@ nav .scroll a::after{content:"→";float:right;color:var(--soft)}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 .ticks{overflow:hidden;padding:12px 0 6px;margin-top:-12px}
 html{overflow-x:clip}
-@media(max-width:860px){.sticker{right:-20px;top:-70px;width:84px;height:84px}}
-@media(max-width:560px){.sticker{right:0;top:-62px;width:72px;height:72px}}
+
+@media(max-width:400px){.namewrap{gap:14px}.avatar{width:76px}}
 .role{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:14px 0 16px}
 .role span{background:var(--y);color:var(--yink);padding:2px 8px;border-radius:6px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
@@ -138,7 +144,9 @@ html{overflow-x:clip}
 .pop{transform-box:fill-box;transform-origin:center}
 
 .stats{background:var(--y);color:var(--yink)}
-.stats .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 32px}
+.stats .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+@media(min-width:900px){.stats .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:899px){.stats .grid>:last-child{grid-column:1/-1}}
 .num{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.02em;line-height:1}
 .lab{font-weight:600;margin-top:6px;max-width:22ch}
 .runs{margin-top:36px;display:grid;gap:12px;max-width:900px}
@@ -165,7 +173,8 @@ html{overflow-x:clip}
 .step.me .dot{background:var(--y);box-shadow:0 0 0 0 rgba(255,216,74,.7);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 12px rgba(255,216,74,0)}100%{box-shadow:0 0 0 0 rgba(255,216,74,0)}}
 
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
+@media(min-width:720px){.sk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sk .card{padding:14px 14px 18px}
 .demo{display:block;width:100%;height:auto;aspect-ratio:2/1;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
 .card .demo{stroke:none;fill:none;width:100%;height:auto;stroke-width:0}
@@ -241,7 +250,7 @@ html{overflow-x:clip}
 .ucc h3{font-size:18px}
 .ucc dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
 .ucc dt{font-weight:700}.ucc dd{margin:0;color:var(--soft)}
-.ucc .res dd{color:var(--ink);font-weight:600}
+.ucc .ucres dd{color:var(--ink);font-weight:600}
 .tag{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
 .tag.y{background:var(--y);color:var(--yink)}
 .alt-bg{background:var(--card)}
@@ -274,6 +283,15 @@ html{overflow-x:clip}
 
 footer{background:var(--ink);color:var(--bg)}
 footer h2{color:var(--bg)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:24px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.facts{border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.08);border-radius:16px;padding:22px 24px}
+.facts h3{margin:0 0 12px;color:var(--y);font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;line-height:1.45}
+.facts li span{font-size:20px;line-height:1.2}
+.facts b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:700}
+.edu2{margin-top:8px}
 footer p{opacity:.8}
 footer .btn{background:var(--y);color:var(--yink);border-color:var(--y)}
 footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
@@ -297,8 +315,58 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 
 <header class="band hero"><div class="bugs" id="bugs" aria-hidden="true"></div><div class="wrap">
 <div>
-<div class="namewrap"><h1 class="fade">Hitesh <em>Jethwani</em></h1>
-<svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/><text style="font:800 12.5px Manrope,sans-serif;fill:#101418"><textPath href="#cp">Bug hunter ✦ QA engineer ✦ AI powered ✦</textPath></text><g transform="translate(60 62)"><ellipse rx="11" ry="14" fill="#d9452b"/><circle cy="-15" r="7" fill="#101418"/><line x1="0" y1="-10" x2="0" y2="14" stroke="#101418" stroke-width="2"/></g></svg></div>
+<div class="namewrap"><h1 class="fade">Hitesh<br><em>Jethwani</em></h1>
+<svg class="avatar" viewBox="0 0 400 400" role="img" aria-label="Illustrated avatar of Hitesh, a QA engineer with a bug-catching magnifier">
+<defs>
+<clipPath id="avc"><circle cx="200" cy="200" r="188"/></clipPath>
+<linearGradient id="avbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>
+<linearGradient id="avsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b48c"/><stop offset="1" stop-color="#d9a079"/></linearGradient>
+<linearGradient id="avbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303a"/><stop offset="1" stop-color="#151b21"/></linearGradient>
+</defs>
+<circle cx="200" cy="200" r="198" fill="#101418"/>
+<g clip-path="url(#avc)">
+<rect width="400" height="400" fill="url(#avbg)"/>
+<g transform="translate(0 -18)">
+<path d="M174 236h52v44c0 14-52 14-52 0z" fill="#c98f69"/>
+
+<path d="M58 420c4-80 44-122 104-138l38 30 38-30c60 16 100 58 104 138z" fill="url(#avbl)"/>
+
+<path d="M162 282l38 60 38-60-12-10-26 26-26-26z" fill="#ffffff"/>
+<path d="M200 300l-10 12 10 60 10-60z" fill="#3a4653"/>
+
+<path d="M162 282l-14 16 30 30 22-28z" fill="#323d48"/><path d="M238 282l14 16-30 30-22-28z" fill="#323d48"/>
+
+<rect x="250" y="330" width="44" height="26" rx="6" fill="#ffd84a"/><text x="272" y="348" text-anchor="middle" font-family="Manrope,Segoe UI,Arial" font-weight="800" font-size="15" fill="#101418">QA</text>
+</g>
+<ellipse cx="136" cy="176" rx="11" ry="17" fill="#d9a079"/><ellipse cx="264" cy="176" rx="11" ry="17" fill="#d9a079"/>
+
+<path d="M140 150c0-46 26-72 60-72s60 26 60 72v26c0 44-30 76-60 76s-60-32-60-76z" fill="url(#avsk)"/>
+
+<path d="M136 162c-6-58 22-94 68-94 40 0 66 26 64 78-4 6-6 14-6 22-6-26-14-40-26-48-26 10-60 8-84 2-6 10-10 24-10 40z" fill="#1c1f24"/>
+<path d="M170 92c22-10 56-8 76 8" stroke="#2c3138" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+<path d="M158 150q14-8 28-2M214 148q14-6 28 2" stroke="#1c1f24" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+<ellipse cx="172" cy="170" rx="5" ry="5.5" fill="#1c1f24"/><ellipse cx="228" cy="170" rx="5" ry="5.5" fill="#1c1f24"/>
+
+<g fill="none" stroke="#1c1f24" stroke-width="3"><rect x="150" y="156" width="44" height="30" rx="9"/><rect x="206" y="156" width="44" height="30" rx="9"/><path d="M194 168q6-4 12 0M150 166h-12M250 166h12"/></g>
+
+<path d="M200 180q-6 16 2 22" stroke="#b98262" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+<path d="M182 218q18 12 36 0" stroke="#8e4f3c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+
+<path d="M148 200q12 46 52 52q40-6 52-52q-12 38-52 42q-40-4-52-42z" fill="#c98f69" opacity=".35"/>
+</g>
+
+<g transform="translate(330 316)">
+<circle r="40" fill="#101418"/>
+<circle r="22" cx="-4" cy="-4" fill="#ffffff" stroke="#ffd84a" stroke-width="6"/>
+<path d="M12 12l14 14" stroke="#ffd84a" stroke-width="8" stroke-linecap="round"/>
+<g transform="translate(-4 -3) scale(.55)"><ellipse rx="12" ry="15" cy="3" fill="#d9452b"/><circle cy="-14" r="7" fill="#101418"/><path d="M-11-2l-10-7M-12 8h-12M-10 15l-9 9M11-2l10-7M12 8h12M10 15l9 9" stroke="#101418" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<circle cx="200" cy="200" r="194" fill="none" stroke="#101418" stroke-width="6"/>
+</svg>
+</div>
 <p class="role fade d1">Software QA Engineer <span>2 years</span></p>
 <p class="rot fade d1" aria-label="I test web apps, Android apps, APIs, live device data and edge cases, with AI agents">I test <b id="rot">web apps</b><span class="caret"></span></p>
 <p class="lead fade d2">I test where software is most likely to break, so releases go out with confidence. At VPUSH Technologies I own the software quality of a Battery Management System platform on web and Android, with hands-on testing sped up by LLM-powered AI agents and automation.</p>
@@ -314,7 +382,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <div class="score fade d4" id="score" hidden>Bugs you caught: <b id="caught">0</b> <span id="hint">· click the crawling bugs</span></div>
 </div>
 
-<svg class="art fade d2" viewBox="0 0 560 440" role="img" aria-label="A magnifying glass finds a bug in a web app full of passing test checks, next to a phone">
+<div class="artwrap fade d2"><svg class="art" viewBox="0 0 560 440" role="img" aria-label="A magnifying glass finds a bug in a web app full of passing test checks, next to a phone">
 <rect class="win" x="20" y="40" width="390" height="300" rx="14"/>
 <rect class="bar" x="20" y="40" width="390" height="34" rx="14"/>
 <rect class="bar" x="20" y="60" width="390" height="14"/>
@@ -345,6 +413,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <text x="16" y="28" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#101418">243 / 244 passed</text>
 </g>
 </svg>
+</div>
 </div></header>
 
 <div class="ticks"><div class="tick" aria-hidden="true"><div class="trk" id="t1"></div></div>
@@ -503,26 +572,28 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <li><div class="when">Oct 2025 – Aug 2026</div><h3>QA Trainee Engineer · AMWebtech, Indore</h3><p><b class="rl">Role:</b> designed and executed test scenarios, reported and tracked defects, and supported releases in Agile sprints alongside product owners, developers, business analysts and clients.</p><p>500+ test scenarios, 250+ defects reported and 15+ production releases across web, Android and iOS apps, tracked in Jira and ClickUp.</p></li>
 <li><div class="when">Apr 2025 – Jul 2025</div><h3>QA Intern · Techinovativ, Noida (remote)</h3><p><b class="rl">Role:</b> executed test cases, reported defects and retested fixes with developers, while learning the full testing lifecycle.</p><p>Manual testing of web and mobile apps: smoke, sanity, regression, retesting and exploratory, using Jira and Excel.</p></li>
 </ul>
+<div class="edu2"><div class="sub"><h3>Education</h3>
+<ul class="edu">
+<li><b>BCA (Information Technology)</b><span>Dr. C.V. Raman University, Khandwa · 2021–2024 · 76.9%</span></li>
+</ul></div>
+</div>
 </div>
 <div>
 <h2>How I can help your team</h2>
 <ul class="help" id="help"></ul>
 <div class="sub"><h3>Domains tested</h3><ul class="chips"><li>Battery management (BMS)</li><li>CRM</li><li>Healthcare</li><li>E-commerce</li><li>Social networking</li></ul></div>
 <div class="sub"><h3>Tools</h3><ul class="chips" id="tools"></ul></div>
-<div class="sub"><h3>Education</h3>
-<ul class="edu">
-<li><b>BCA (Information Technology)</b><span>Dr. C.V. Raman University, Khandwa · 2021–2024 · 76.9%</span></li>
-</ul></div>
 <div class="sub"><h3>Certifications</h3>
 <ul class="edu">
 <li><b>Certified Software Tester</b></li>
 <li><b>Core Python Developer</b></li>
 <li><b>Cloud DevOps Engineer</b><span>AWS and Azure</span></li>
 </ul></div>
+
 </div>
 </div></section>
 
-<footer class="band" id="contact"><div class="wrap">
+<footer class="band" id="contact"><div class="wrap"><div class="cgrid"><div>
 <h2>Let’s talk about your next release</h2>
 <p>Open to QA Engineer II, Software QA Engineer and QA Automation Engineer roles in Indore, Pune, Hyderabad, Ahmedabad or Bengaluru, or remote.</p>
 <p style="font-weight:700;font-size:18px;opacity:1"><a href="mailto:hiteshjethwani2002@gmail.com" style="text-decoration:none">hiteshjethwani2002@gmail.com</a><br><a href="tel:+918770449979" style="text-decoration:none">+91 87704 49979</a></p>
@@ -532,6 +603,18 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <a class="btn alt" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">Connect on LinkedIn</a>
 </div>
 <div id="msg" role="status"></div>
+</div>
+<aside class="facts" aria-label="Quick facts">
+<h3>Quick facts</h3>
+<ul>
+<li><span>📍</span><div><b>Based in</b>Hyderabad, India</div></li>
+<li><span>🧪</span><div><b>Experience</b>2 years in software QA</div></li>
+<li><span>🎯</span><div><b>Roles</b>QA Engineer II · Software QA Engineer · QA Automation Engineer</div></li>
+<li><span>🏙️</span><div><b>Preferred cities</b>Indore · Pune · Hyderabad · Ahmedabad · Bengaluru</div></li>
+<li><span>💼</span><div><b>Work mode</b>Hybrid, remote or on-site</div></li>
+</ul>
+</aside>
+</div>
 <p class="small">© 2026 Hitesh Jethwani</p>
 </div></footer>
 
@@ -594,7 +677,7 @@ const uc=[
 ['Android test automation',['AI agent','adb','Mobile automation'],'Mobile regression on real phones took a long time, and evidence was hard to capture.','Drove a real Android phone through adb and uiautomator: tapping through the app, reading the screen and saving screenshots as evidence.','Regression runs of 250+ cases on a real Android phone, with evidence for each bug.'],
 ['Test result reporting',['AI agent','Python','Excel'],'Updating shared test sheets by hand while teammates also edited them caused conflicts.','Created Python scripts that write results into the shared workbook, rebuild pivots and keep teammates’ edits.','Results for 240+ web and 300+ mobile cases written back without overwriting anyone.'],
 ['Playwright + pytest',['AI agent','Playwright','pytest'],'Next step: move repeated regression checks into code.','Creating a login and dashboard framework with the Page Object Model, fixtures and saved sign-in state, while I learn to read and extend it.','In progress: learning project.']];
-document.getElementById('uc').innerHTML=uc.map(u=>`<article class="ucc"><h3>${u[0]}</h3><div>${u[1].map((t,i)=>`<span class="tag${i?'':' y'}">${t}</span>`).join('')}</div><dl><dt>Problem</dt><dd>${u[2]}</dd><dt>AI agent</dt><dd>${u[3]}</dd></dl><dl class="res"><dt>Result</dt><dd>${u[4]}</dd></dl></article>`).join('');
+document.getElementById('uc').innerHTML=uc.map(u=>`<article class="ucc"><h3>${u[0]}</h3><div>${u[1].map((t,i)=>`<span class="tag${i?'':' y'}">${t}</span>`).join('')}</div><dl><dt>Problem</dt><dd>${u[2]}</dd><dt>AI agent</dt><dd>${u[3]}</dd></dl><dl class="ucres"><dt>Result</dt><dd>${u[4]}</dd></dl></article>`).join('');
 
 const tools=['LLMs and AI agents','Postman','Chrome DevTools','Jira','ClickUp','SQL','Python','Playwright','pytest','adb','Android emulator','Git','SonarQube','Excel'];
 document.getElementById('tools').innerHTML=tools.map(t=>`<li>${t}</li>`).join('');
@@ -637,7 +720,7 @@ const tk=a=>{const one=a.map(x=>`<span>${x}</span><i>✦</i>`).join('');return o
 document.getElementById('t1').innerHTML=tk(A);document.getElementById('t2').innerHTML=tk(B);
 
 const bugBox=document.getElementById('bugs');
-if(!reduce&&bugBox){
+if(!reduce&&bugBox&&!matchMedia("(max-width:860px)").matches){
 document.getElementById('score').hidden=false;
 const caughtEl=document.getElementById('caught'),hint=document.getElementById('hint');let caught=0;
 const bugSVG='<svg viewBox="-20 -20 40 40"><g class="lg2"><path d="M-7-4L-16-11M-8 3H-17M-7 9L-15 16M7-4L16-11M8 3H17M7 9L15 16" stroke="#101418" stroke-width="2.6" stroke-linecap="round"/></g><ellipse rx="8" ry="11" cy="2" fill="#d9452b"/><line x1="0" y1="-8" x2="0" y2="13" stroke="#101418" stroke-width="1.6"/><circle cx="-3.5" cy="0" r="1.8" fill="#101418"/><circle cx="3.5" cy="6" r="1.8" fill="#101418"/><circle cy="-11" r="5" fill="#101418"/></svg>';
@@ -648,7 +731,7 @@ const o={el:b,x:Math.random()*(W-40),y:Math.random()*(H-40),a:Math.random()*Math
 b.addEventListener('click',()=>{if(!o.alive)return;o.alive=false;b.classList.add('dead');caught++;caughtEl.textContent=caught;hint.textContent=caught>=5?'· real bug hunter!':'· nice catch';
 setTimeout(()=>{b.remove();bugs.splice(bugs.indexOf(o),1);spawn();},600);});
 bugBox.appendChild(b);bugs.push(o);};
-for(let i=0;i<4;i++)spawn();
+const nBugs=matchMedia("(max-width:860px)").matches?2:4;for(let i=0;i<nBugs;i++)spawn();
 const move=()=>{const W=bugBox.clientWidth,H=bugBox.clientHeight;
 for(const o of bugs){if(!o.alive)continue;o.a+=(Math.random()-.5)*.25;o.x+=Math.cos(o.a)*o.v;o.y+=Math.sin(o.a)*o.v;
 if(o.x<0||o.x>W-34){o.a=Math.PI-o.a;o.x=Math.max(0,Math.min(W-34,o.x));}
