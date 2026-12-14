@@ -303,7 +303,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <p class="rot fade d1" aria-label="I test web apps, Android apps, APIs, live device data and edge cases, with AI agents">I test <b id="rot">web apps</b><span class="caret"></span></p>
 <p class="lead fade d2">I test where software is most likely to break, so releases go out with confidence. At VPUSH Technologies I own the software quality of a Battery Management System platform on web and Android, with hands-on testing sped up by LLM-powered AI agents and automation.</p>
 <div class="btns fade d3">
-<a class="btn cv" href="https://hitesh-jethwani02.github.io/Hitesh_Jethwani_Updated_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
+<a class="btn cv" href="Hitesh_Jethwani_Updated_Resume.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
 <a class="btn" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">LinkedIn profile</a>
 <a class="btn alt" href="#contact">Get in touch</a>
 </div>
@@ -527,7 +527,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <p>Open to QA Engineer II, Software QA Engineer and QA Automation Engineer roles in Indore, Pune, Hyderabad, Ahmedabad or Bengaluru, or remote.</p>
 <p style="font-weight:700;font-size:18px;opacity:1"><a href="mailto:hiteshjethwani2002@gmail.com" style="text-decoration:none">hiteshjethwani2002@gmail.com</a><br><a href="tel:+918770449979" style="text-decoration:none">+91 87704 49979</a></p>
 <div class="btns">
-<a class="btn cv" href="https://hitesh-jethwani02.github.io/Hitesh_Jethwani_Updated_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
+<a class="btn cv" href="Hitesh_Jethwani_Updated_Resume.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
 <button class="btn" id="copy" type="button">Copy email</button>
 <a class="btn alt" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">Connect on LinkedIn</a>
 </div>
@@ -699,8 +699,10 @@ requestAnimationFrame(tick);});}
 
 const msg=document.getElementById('msg');
 document.getElementById('copy').addEventListener('click',async()=>{
-try{await navigator.clipboard.writeText('hiteshjethwani2002@gmail.com');msg.textContent='Email copied.';}
-catch(e){msg.textContent='Copy is blocked here. The address is shown above.';}});
+const em='hiteshjethwani2002@gmail.com';let ok=false;
+try{if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(em);ok=true;}}catch(e){}
+if(!ok){try{const t=document.createElement('textarea');t.value=em;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,em.length);ok=document.execCommand('copy');t.remove();}catch(e){}}
+if(ok){msg.textContent='Email copied ✓';}else{msg.textContent='Opening your email app…';location.href='mailto:'+em;}});
 }
 </script>
 </body>
