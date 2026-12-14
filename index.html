@@ -105,6 +105,10 @@ html{overflow-x:clip}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
 .btn.alt{background:transparent;color:var(--ink)}
+.btn.cv,.btn.cv:visited{background:var(--y);color:#101418;border-color:var(--y);box-shadow:0 6px 0 -1px color-mix(in srgb,var(--y) 45%,#000)}
+.btn.cv:hover{transform:translateY(-2px)}
+.btn.cv svg{animation:dl 1.8s ease-in-out infinite}
+@keyframes dl{0%,60%,100%{transform:none}30%{transform:translateY(3px)}}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
@@ -299,6 +303,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <p class="rot fade d1" aria-label="I test web apps, Android apps, APIs, live device data and edge cases, with AI agents">I test <b id="rot">web apps</b><span class="caret"></span></p>
 <p class="lead fade d2">I test where software is most likely to break, so releases go out with confidence. At VPUSH Technologies I own the software quality of a Battery Management System platform on web and Android, with hands-on testing sped up by LLM-powered AI agents and automation.</p>
 <div class="btns fade d3">
+<a class="btn cv" href="https://hitesh-jethwani02.github.io/Hitesh_Jethwani_Updated_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
 <a class="btn" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">LinkedIn profile</a>
 <a class="btn alt" href="#contact">Get in touch</a>
 </div>
@@ -494,8 +499,8 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <div>
 <h2>Experience</h2>
 <ul class="tl">
-<li class="now"><div class="when">Current</div><h3>Software QA Engineer · VPUSH Technologies, Hyderabad</h3><p><b class="rl">Role:</b> own QA end to end for two products: test planning, test case design, execution, bug tracking, release sign-off and daily QA reports to management, working closely with developers on fixes.</p><p>Battery Management System platform on web and Android: dashboards, Battery Overview, device management, alerts and notifications, accounts, authentication and role-based access. Release gate with same-day retesting of fixes.</p></li>
-<li><div class="when">Oct 2025 – 2026</div><h3>QA Trainee Engineer · AMWebtech, Indore</h3><p><b class="rl">Role:</b> designed and executed test scenarios, reported and tracked defects, and supported releases in Agile sprints alongside product owners, developers, business analysts and clients.</p><p>500+ test scenarios, 250+ defects reported and 15+ production releases across web, Android and iOS apps, tracked in Jira and ClickUp.</p></li>
+<li class="now"><div class="when">Aug 2026 – Present</div><h3>Software QA Engineer · VPUSH Technologies, Hyderabad</h3><p><b class="rl">Role:</b> own QA end to end for two products: test planning, test case design, execution, bug tracking, release sign-off and daily QA reports to management, working closely with developers on fixes.</p><p>Battery Management System platform on web and Android: dashboards, Battery Overview, device management, alerts and notifications, accounts, authentication and role-based access. Release gate with same-day retesting of fixes.</p></li>
+<li><div class="when">Oct 2025 – Aug 2026</div><h3>QA Trainee Engineer · AMWebtech, Indore</h3><p><b class="rl">Role:</b> designed and executed test scenarios, reported and tracked defects, and supported releases in Agile sprints alongside product owners, developers, business analysts and clients.</p><p>500+ test scenarios, 250+ defects reported and 15+ production releases across web, Android and iOS apps, tracked in Jira and ClickUp.</p></li>
 <li><div class="when">Apr 2025 – Jul 2025</div><h3>QA Intern · Techinovativ, Noida (remote)</h3><p><b class="rl">Role:</b> executed test cases, reported defects and retested fixes with developers, while learning the full testing lifecycle.</p><p>Manual testing of web and mobile apps: smoke, sanity, regression, retesting and exploratory, using Jira and Excel.</p></li>
 </ul>
 </div>
@@ -522,6 +527,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <p>Open to QA Engineer II, Software QA Engineer and QA Automation Engineer roles in Indore, Pune, Hyderabad, Ahmedabad or Bengaluru, or remote.</p>
 <p style="font-weight:700;font-size:18px;opacity:1"><a href="mailto:hiteshjethwani2002@gmail.com" style="text-decoration:none">hiteshjethwani2002@gmail.com</a><br><a href="tel:+918770449979" style="text-decoration:none">+91 87704 49979</a></p>
 <div class="btns">
+<a class="btn cv" href="https://hitesh-jethwani02.github.io/Hitesh_Jethwani_Updated_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
 <button class="btn" id="copy" type="button">Copy email</button>
 <a class="btn alt" href="https://www.linkedin.com/in/hiteshjethwani02/" target="_blank" rel="noopener">Connect on LinkedIn</a>
 </div>
