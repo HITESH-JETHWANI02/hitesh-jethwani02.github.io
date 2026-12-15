@@ -56,7 +56,13 @@ nav b i{font-style:normal;background:var(--y);color:var(--yink);padding:0 6px;bo
 @keyframes bob{50%{translate:0 -6px}}
 @media(min-width:861px){.namewrap{width:max-content;gap:clamp(24px,3vw,44px);align-items:flex-start}.avatar{width:clamp(96px,8vw,124px);margin-top:.35em}}
 .artwrap{position:relative}
-@media(max-width:860px){.bugs,#score{display:none!important}}
+@media(max-width:860px){#bugs{display:none!important}}
+@media(min-width:861px){.pen{display:none}}
+.pen{position:relative;height:140px;margin-top:12px;border:2px dashed rgba(127,127,127,.45);border-radius:14px;overflow:hidden;background:rgba(127,127,127,.07);touch-action:manipulation}
+.pen::before{content:"🐞 Bug zone · tap to catch";position:absolute;left:12px;bottom:8px;font-size:12px;font-weight:700;opacity:.55;pointer-events:none}
+.pen .bug{width:34px;height:34px}
+.bug .lg2 path{stroke:var(--ink)}
+.bug svg>circle:last-of-type{fill:var(--ink)}
 @media(min-width:861px) and (max-width:1120px){nav .wrap{gap:12px}nav .scroll{gap:12px;font-size:14px}}
 
 .bugs{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -379,7 +385,7 @@ footer .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
 <li>QA Engineer II</li><li>Software QA Engineer</li><li>QA Automation Engineer</li>
 </ul>
 <p class="meta fade d4" style="margin-top:12px">Based in Hyderabad · Preferred locations: Indore, Pune, Hyderabad, Ahmedabad, Bengaluru · Open to hybrid, remote and on-site</p>
-<div class="score fade d4" id="score" hidden>Bugs you caught: <b id="caught">0</b> <span id="hint">· click the crawling bugs</span></div>
+<div class="score fade d4" id="score" hidden>Bugs you caught: <b id="caught">0</b> <span id="hint">· catch the crawling bugs</span></div>
 </div>
 
 <div class="artwrap fade d2"><svg class="art" viewBox="0 0 560 440" role="img" aria-label="A magnifying glass finds a bug in a web app full of passing test checks, next to a phone">
@@ -719,26 +725,31 @@ const B=['Python','Playwright','pytest','Keycloak and JWT','Chrome DevTools','ad
 const tk=a=>{const one=a.map(x=>`<span>${x}</span><i>✦</i>`).join('');return one+one;};
 document.getElementById('t1').innerHTML=tk(A);document.getElementById('t2').innerHTML=tk(B);
 
-const bugBox=document.getElementById('bugs');
-if(!reduce&&bugBox&&!matchMedia("(max-width:860px)").matches){
+const headBox=document.getElementById('bugs');let bugBox=headBox;const bugs=[];
+const mq=matchMedia("(max-width:860px)");const mobBugs=mq.matches;
+if(!reduce&&headBox){
+const pen=document.createElement('div');pen.className='pen';document.getElementById('score').after(pen);
+const pick=()=>{bugBox=mq.matches?pen:headBox;for(const o of bugs){bugBox.appendChild(o.el);o.x=Math.random()*(bugBox.clientWidth-40);o.y=Math.random()*(bugBox.clientHeight-40);}};
+pick();
 document.getElementById('score').hidden=false;
 const caughtEl=document.getElementById('caught'),hint=document.getElementById('hint');let caught=0;
 const bugSVG='<svg viewBox="-20 -20 40 40"><g class="lg2"><path d="M-7-4L-16-11M-8 3H-17M-7 9L-15 16M7-4L16-11M8 3H17M7 9L15 16" stroke="#101418" stroke-width="2.6" stroke-linecap="round"/></g><ellipse rx="8" ry="11" cy="2" fill="#d9452b"/><line x1="0" y1="-8" x2="0" y2="13" stroke="#101418" stroke-width="1.6"/><circle cx="-3.5" cy="0" r="1.8" fill="#101418"/><circle cx="3.5" cy="6" r="1.8" fill="#101418"/><circle cy="-11" r="5" fill="#101418"/></svg>';
-const bugs=[];
+
 const spawn=()=>{const b=document.createElement('button');b.className='bug';b.type='button';b.setAttribute('aria-label','Catch bug');b.innerHTML=bugSVG;
 const W=bugBox.clientWidth,H=bugBox.clientHeight;
 const o={el:b,x:Math.random()*(W-40),y:Math.random()*(H-40),a:Math.random()*Math.PI*2,v:.6+Math.random()*.7,alive:true};
 b.addEventListener('click',()=>{if(!o.alive)return;o.alive=false;b.classList.add('dead');caught++;caughtEl.textContent=caught;hint.textContent=caught>=5?'· real bug hunter!':'· nice catch';
 setTimeout(()=>{b.remove();bugs.splice(bugs.indexOf(o),1);spawn();},600);});
 bugBox.appendChild(b);bugs.push(o);};
-const nBugs=matchMedia("(max-width:860px)").matches?2:4;for(let i=0;i<nBugs;i++)spawn();
+const nBugs=mobBugs?3:4;for(let i=0;i<nBugs;i++)spawn();
 const move=()=>{const W=bugBox.clientWidth,H=bugBox.clientHeight;
 for(const o of bugs){if(!o.alive)continue;o.a+=(Math.random()-.5)*.25;o.x+=Math.cos(o.a)*o.v;o.y+=Math.sin(o.a)*o.v;
 if(o.x<0||o.x>W-34){o.a=Math.PI-o.a;o.x=Math.max(0,Math.min(W-34,o.x));}
 if(o.y<0||o.y>H-34){o.a=-o.a;o.y=Math.max(0,Math.min(H-34,o.y));}
 o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.a+Math.PI/2}rad)`;}
 requestAnimationFrame(move);};
-requestAnimationFrame(move);}
+requestAnimationFrame(move);
+mq.addEventListener('change',pick);}
 
 const prog=document.getElementById('prog');
 const onScroll=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`;};
